@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIDI Controller - Piano Synthesizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>MIDI Controller</h1>
+            <p class="subtitle">Web-based synthesizer with realistic piano sounds</p>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="card control-panel">
+            <h2>Sound Controls</h2>
+            
+            <!-- Sound Mode Selection -->
+            <div class="mode-controls">
+                <span class="label">Sound Mode:</span>
+                <button class="btn btn-mode active" id="piano-mode">Piano</button>
+                <button class="btn btn-mode" id="synth-mode">Synthesizer</button>
+                <button class="btn btn-danger" id="stop-all">Stop All</button>
+            </div>
+
+            <!-- Control Knobs -->
+            <div class="knobs-container">
+                <div class="knob-wrapper">
+                    <label class="knob-label">Volume</label>
+                    <div class="knob" id="volume-knob" data-value="0.5" data-min="0" data-max="1">
+                        <div class="knob-indicator"></div>
+                    </div>
+                    <div class="knob-value" id="volume-value">0.5</div>
+                </div>
+
+                <div class="knob-wrapper">
+                    <label class="knob-label">Attack</label>
+                    <div class="knob" id="attack-knob" data-value="0.01" data-min="0.01" data-max="1">
+                        <div class="knob-indicator"></div>
+                    </div>
+                    <div class="knob-value" id="attack-value">0.0s</div>
+                </div>
+
+                <div class="knob-wrapper">
+                    <label class="knob-label">Release</label>
+                    <div class="knob" id="release-knob" data-value="1.5" data-min="0.01" data-max="3">
+                        <div class="knob-indicator"></div>
+                    </div>
+                    <div class="knob-value" id="release-value">1.5s</div>
+                </div>
+
+                <div class="knob-wrapper">
+                    <label class="knob-label">Filter</label>
+                    <div class="knob" id="filter-knob" data-value="1000" data-min="100" data-max="8000">
+                        <div class="knob-indicator"></div>
+                    </div>
+                    <div class="knob-value" id="filter-value">1000Hz</div>
+                </div>
+
+                <div class="knob-wrapper">
+                    <label class="knob-label">Reverb</label>
+                    <div class="knob" id="reverb-knob" data-value="0.2" data-min="0" data-max="1">
+                        <div class="knob-indicator"></div>
+                    </div>
+                    <div class="knob-value" id="reverb-value">0.2</div>
+                </div>
+            </div>
+
+            <!-- Waveform Selection (for Synth mode only) -->
+            <div class="waveform-controls" id="waveform-controls" style="display: none;">
+                <span class="label">Waveform:</span>
+                <button class="btn btn-waveform active" data-wave="sine">Sine</button>
+                <button class="btn btn-waveform" data-wave="square">Square</button>
+                <button class="btn btn-waveform" data-wave="sawtooth">Sawtooth</button>
+                <button class="btn btn-waveform" data-wave="triangle">Triangle</button>
+            </div>
+
+            <!-- Piano Mode Info -->
+            <div class="info-box" id="piano-info">
+                <p>Piano mode uses multi-harmonic synthesis with realistic attack and decay characteristics. 
+                The Release control adjusts how long notes sustain after being released (max 3 seconds).
+                Use "Stop All" if you experience any audio issues.</p>
+            </div>
+
+            <!-- Initialize Button -->
+            <button class="btn btn-primary" id="init-audio" style="width: 100%; margin-top: 1rem;">
+                Initialize Audio
+            </button>
+        </div>
+
+        <!-- Piano Keyboard -->
+        <div class="card">
+            <h2 style="text-align: center;">Piano Keyboard</h2>
+            <div class="piano-container">
+                <div id="piano" class="piano"></div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="card instructions">
+            <p class="instruction-text">
+                Play notes by clicking the piano keys or using your computer keyboard.
+                You may need to click "Initialize Audio" first due to browser audio policies.
+            </p>
+            <div class="keyboard-guide">
+                <div class="guide-section">
+                    <h4>Keyboard Controls - Lower Octave (C4-B4):</h4>
+                    <div class="guide-content">
+                        <div>White keys: <span class="key-highlight white-keys">A S D F G H J</span></div>
+                        <div>Black keys: <span class="key-highlight black-keys">W E T Y U</span></div>
+                    </div>
+                </div>
+                <div class="guide-section">
+                    <h4>Keyboard Controls - Higher Octave (C5-B5):</h4>
+                    <div class="guide-content">
+                        <div>White keys: <span class="key-highlight white-keys">K L ; ' ↵ Z C</span></div>
+                        <div>Black keys: <span class="key-highlight black-keys">O P ] \ X</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
